@@ -10,6 +10,7 @@ public class Mediatheque {
     private Adherent[] adherents = new Adherent [100];
     private int counterDocs = 0;
     private int nbAdherents = 0;
+    private String[] historique= new String [100];
 
     public Mediatheque(String nom){
         nomMediatheque = nom;
@@ -36,6 +37,7 @@ public class Mediatheque {
         }
         if (counterDocs < 100) {
             documents[counterDocs] = d;
+            historique[counterDocs]="Creation of document (code:"+d.getCode()+")\n";
             counterDocs++;
             nbDocuments++;
             System.out.println("Document added succesfully");
@@ -147,6 +149,12 @@ public Adherent searchAdherent (int id){
             if (regle.peutEmprunter(d,a)){
                 Empruntable e=d;
                 e.emprunter();
+                for (int i = 0; i < counterDocs; i++) {
+                    if (documents[i].getCode()==code){
+                        historique[i]+="Was borrowed by "+a.getPrenom()+" "+a.getNom()
+                                +"(id"+a.getId()+") for "+DUREE_MAX_EMPRUNT+ "day(s)\n";
+                    }
+                }
                 System.out.println("Max duration :"+ DUREE_MAX_EMPRUNT+" days");
             }
         }
@@ -157,8 +165,37 @@ public Adherent searchAdherent (int id){
             System.out.println("Document not found");
         }
         else {
+              if (!e.estDisponible()) {
+                  for (int i = 0; i < counterDocs; i++) {
+                      if (documents[i].getCode() == code) {
+                          historique[i] += "Return to mediatheque \n";
+                      }
+                  }
+
+
+            }
             e.retourner();
         }
+
+    }
+    // inner class can use the private attributes of mediathique
+    public class Historique {
+        public void afficherHistorique (int code){
+            for (int i = 0; i < counterDocs; i++) {
+                if (documents[i].getCode()==code){
+                    System.out.println("Historic of documents -"+code+"- "
+                            +documents[i].getTitre()+":");
+                    System.out.println(historique[i]);
+                    return;
+
+                }
+            }
+            System.out.println("Document not found");
+        }
+    }
+    public void afficherHistorique (int code){
+        Historique h= new Historique();
+        h.afficherHistorique(code); // prints the history of this document
     }
     public void applyAction (ActionDocument action){
         if (action == null){
