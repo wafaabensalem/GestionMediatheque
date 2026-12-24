@@ -3,20 +3,21 @@ import mediatheque.model.*;
 
 
 public class Mediatheque {
-    public static final int MAX_EMPRUNT = 15;
-    private String nameMediatique;
+    public static final int DUREE_MAX_EMPRUNT = 15;
+    private static String nomMediatheque;
     private static int nbDocuments =0;
     private Document[] documents = new Document[100];
     private Adherent[] adherents = new Adherent [100];
     private int counterDocs = 0;
     private int nbAdherents = 0;
 
-    public Mediatheque(String nameMediatique){
-        this.nameMediatique = nameMediatique;
+    public Mediatheque(String nom){
+        nomMediatheque = nom;
     }
-    public String getNameMediatique(){
-        return nameMediatique;
+    public static String getNomMediatheque(){
+        return nomMediatheque;
     }
+
     public static  int getNbDocuments(){
         return nbDocuments;
     }
@@ -67,7 +68,7 @@ public class Mediatheque {
     }
     public void displayDocuments(){
         for (int i = 0; i < counterDocs; i++) {
-            System.out.println(documents[i]);
+            documents[i].afficherDetails();
         }
     }
     public void displayAdherent(){
@@ -77,7 +78,7 @@ public class Mediatheque {
                     +" "+adherents[i].getEmail());
         }
     }
-    public Document searchDocument (String titre){
+    public Document rechercherDocument (String titre){
         for (int i = 0; i < counterDocs; i++) {
             if (documents[i].getTitre().equalsIgnoreCase(titre)){
                 return documents[i];
@@ -86,7 +87,9 @@ public class Mediatheque {
         }
         return null;
     }
-    public Document searchDocument (int code){
+    //Overloading with same name different parameters
+    // we return null if we don't find it so we have to check before using it
+    public Document rechercherDocument (int code){
         for (int i = 0; i < counterDocs; i++) {
             if (documents[i].getCode()== code){
                 return documents[i];
@@ -95,7 +98,8 @@ public class Mediatheque {
         }
         return null;
     }
-    public Document searchDocument (String titre, int année){
+
+    public Document rechercherDocument (String titre, int année){
         for (int i = 0; i < counterDocs; i++) {
             if (documents[i].getTitre().equalsIgnoreCase(titre) &&
             documents[i].getAnneePublication() == année){
@@ -113,40 +117,47 @@ public Adherent searchAdherent (int id){
   }
   return null;
 }
+    public boolean documentExiste (int code){
+        return rechercherDocument(code) !=null;
+    }
+    public boolean verifierDisponibilite (int code){
+        Document d = rechercherDocument(code);
+        //local class so we can only use it inside this method
+        // d is never changed so we can use it here
+        class Verification{
+            boolean verifier(){
+                return d !=null && d.estDisponible();
+            }
+        }
+        return new  Verification().verifier();
+    }
 
     public void borrowDocument (int code , int idAdherent) {
-        class Verification implements RegleEmprunt {
-            @Override
-            public boolean peutEmprunter(Document d, Adherent a) {
-                return d !=null && a !=null && d.estDisponible();
-            }
-        }
-        Document d= searchDocument(code);
         Adherent a= searchAdherent(idAdherent);
-        if (d == null){
+        if (!documentExiste(code)){
             System.out.println("Document not found");
-        }
-        else if (a ==null){
+        } else if (a== null) {
             System.out.println("Adherent not found");
+        } else if (!verifierDisponibilite(code)) {
+            System.out.println("Document not available");
         }
         else {
-            Verification verif =new Verification();
-            if (verif.peutEmprunter(d,a)){
-                d.emprunter();
-                System.out.println("Max duration: "+ MAX_EMPRUNT +" days");
-            }
-            else{
-                System.out.println("Document not available");
+            Document d =rechercherDocument(code);
+            RegleEmprunt regle = new RegleEmprunt() ;
+            if (regle.peutEmprunter(d,a)){
+                Empruntable e=d;
+                e.emprunter();
+                System.out.println("Max duration :"+ DUREE_MAX_EMPRUNT+" days");
             }
         }
     }
     public void returnDocument (int code){
-        Document d =searchDocument(code);
-        if(d == null){
+        Document e =rechercherDocument(code);
+        if(e == null){
             System.out.println("Document not found");
         }
         else {
-            d.retourner();
+            e.retourner();
         }
     }
     public void applyAction (ActionDocument action){
@@ -157,9 +168,10 @@ public Adherent searchAdherent (int id){
             action.executer(documents[i]);
         }
     }
+    // static class so we don't need a Mediatheque object to create it (a non static inner class would need one)
     public static class Statistiques {
-      public static void afficher (Mediatheque m){
-          System.out.println("Mediatheque: "+ m.getNameMediatique());
+      public void afficher (Mediatheque m){
+          System.out.println("Mediatheque: "+getNomMediatheque());
           System.out.println("Number of documents "+ m.counterDocs);
           System.out.println("Number of adherents "+ m.nbAdherents);
           int livres = 0;
