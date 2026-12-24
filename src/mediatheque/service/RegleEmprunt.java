@@ -4,7 +4,11 @@ import mediatheque.model.Adherent;
 import mediatheque.model.Document;
 
 
-    public interface RegleEmprunt {
-        boolean peutEmprunter (Document d, Adherent a);
+    public final class RegleEmprunt {
+        public boolean peutEmprunter (Document d, Adherent a){
+            return d!=null && a !=null && d.estDisponible();
+        }
     }
+
+
 
