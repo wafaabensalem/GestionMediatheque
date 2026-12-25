@@ -13,8 +13,8 @@ public class ApplicationMediatheque{
          Différence :
       - Classe interne classique : possède un nom et peut être réutilisée plusieurs fois.
       - Classe interne anonyme : ne possède pas de nom et est généralement utilisée pour une seule opération ponctuelle.*/
-        
-        
+
+
         ActionDocument action = new ActionDocument() {
 
             @Override
@@ -549,6 +549,7 @@ public class ApplicationMediatheque{
                 case 5:/*Display all documents*/
                     System.out.println("----------------------List des documents----------------------");
                     mediatheque.displayDocuments();
+                    System.out.println("-----------------------------------------------------------------");
 
                     break;
 
@@ -607,6 +608,8 @@ public class ApplicationMediatheque{
                             String titreSearch = sc.nextLine().trim();
 
                             result = mediatheque.rechercherDocument(titreSearch);
+                            System.out.println("-----------------------------------------------------------------");
+
                             break;
 
                         case 2:
@@ -631,6 +634,8 @@ public class ApplicationMediatheque{
                             } while (codeSearch <= 0);
 
                             result = mediatheque.rechercherDocument(codeSearch);
+                            System.out.println("-----------------------------------------------------------------");
+
                             break;
 
                         case 3:
@@ -658,7 +663,11 @@ public class ApplicationMediatheque{
                             } while (annee <= 0);
 
                             result = mediatheque.rechercherDocument(titre, annee);
+
+
                             break;
+
+
                     }
 
                     // Check the result
@@ -680,12 +689,14 @@ public class ApplicationMediatheque{
                     else {
                         System.out.println("Le document trouvé ne correspond pas au type choisi.");
                     }
+                    System.out.println("-----------------------------------------------------------------");
+
 
                     break;
 
 
 
-                case 7:/*Borrow a document*/
+                 case 7:/*Borrow a document*/
                     int CodeBorrow = 0;
                     int IdAdhrBorrow = 0;
                     do {
@@ -730,9 +741,16 @@ public class ApplicationMediatheque{
                     }
                     mediatheque.borrowDocument(CodeBorrow,IdAdhrBorrow);
 
+                     System.out.println("--------------------Historique--------------------");
+
+                     mediatheque.afficherHistorique(CodeBorrow);
+
+                     System.out.println("---------------------------------------------------");
 
 
-                    break;
+
+
+                     break;
                 case 8:/*Return a document*/
                     int CodeReturn = 0;
                     do {
@@ -755,13 +773,24 @@ public class ApplicationMediatheque{
                     Document Return = mediatheque.rechercherDocument(CodeReturn);
                     mediatheque.returnDocument(CodeReturn);
 
+                    System.out.println("--------------------Historique--------------------");
+
+                    mediatheque.afficherHistorique(CodeReturn);
+
+                    System.out.println("---------------------------------------------------");
+
                     break;
                 case 9:/*Display statistics*/
                     new Mediatheque.Statistiques().afficher(mediatheque);
+                    System.out.println("-----------------------------------------------------------------");
 
                     break;
+
+
                 case 10:/*Exit the application*/
                     System.out.println("Merci d'avoir utilisé notre bibliothèque. Au revoir!");
+                    System.out.println("\n");
+                    System.out.println("-----------------------------------------------------------------");
 
                     break;
                 default:
