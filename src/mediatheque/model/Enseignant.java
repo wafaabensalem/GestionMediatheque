@@ -1,17 +1,32 @@
+
 package mediatheque.model;
 
-public class Enseignant extends Adherent{
+public class Enseignant extends Adherent {
+
     private String departement;
-    /*constructor*/
-    public Enseignant(int id,String nom,String prenom,String email,String departement){
-        super(id,nom,prenom,email);
-        this.departement=departement;
+
+    // Constructor
+    public Enseignant(int id, String nom, String prenom,
+                      String email, String departement) {
+
+        super(id, nom, prenom, email);
+        setDepartement(departement);
+
+        if (this.departement == null) {
+            throw new IllegalArgumentException(
+                    "Le département ne peut pas être vide."
+            );
+        }
     }
-    /*setter and getter*/
-    public void setDepartement(String departement){
-        this.departement=departement;
+
+    // Getter and setter
+    public void setDepartement(String departement) {
+        if (departement != null && !departement.trim().isEmpty()) {
+            this.departement = departement;
+        }
     }
-    public String getDepartement(){
+
+    public String getDepartement() {
         return departement;
     }
 }

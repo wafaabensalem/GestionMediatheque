@@ -9,6 +9,19 @@ import mediatheque.model.Document;
             return d!=null && a !=null && d.estDisponible();
         }
     }
+/*
+ * Experiment with final classes:
+ *
+ * The following inheritance is forbidden:
+ *
+ * class RegleEmpruntSpeciale extends RegleEmprunt {
+ * }
+ *
+ * Java produces a compilation error because RegleEmprunt
+ * is declared final.
+ *
+ * A final class cannot be extended by another class.
+ */
 
 
 

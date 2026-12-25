@@ -1,3 +1,4 @@
+
 package mediatheque.model;
 
 public class Adherent {
@@ -5,38 +6,54 @@ public class Adherent {
     private String nom;
     private String prenom;
     private String email;
-    /*constructor*/
-    public Adherent(int id,String nom,String prenom,String email){
-       this.id=id;
-       this.nom=nom;
-       this.prenom=prenom;
-       this.email=email;
+
+    /* Constructor */
+    public Adherent(int id, String nom, String prenom, String email) {
+        setId(id);
+        setNom(nom);
+        setPrenom(prenom);
+        setEmail(email);
     }
-    /*setters and getters*/
-    public int getId(){
+
+    /* Getters and setters */
+    public int getId() {
         return id;
     }
-    public void setId(int id){
-        if (id > 0){
-            this.id=id;
+
+    public void setId(int id) {
+        if (id > 0) {
+            this.id = id;
         }
     }
-    public String getNom(){
+
+    public String getNom() {
         return nom;
     }
-    public void setNom(String nom){
-        this.nom=nom;
+
+    public void setNom(String nom) {
+        if (nom != null && !nom.trim().isEmpty()) {
+            this.nom = nom;
+        }
     }
-    public String getPrenom(){
+
+    public String getPrenom() {
         return prenom;
     }
-    public void setPrenom(String prenom){
-        this.prenom=prenom;
+
+    public void setPrenom(String prenom) {
+        if (prenom != null && !prenom.trim().isEmpty()) {
+            this.prenom = prenom;
+        }
     }
-    public String getEmail(){
+
+    public String getEmail() {
         return email;
     }
-    public void setEmail(String email){
-        this.email=email;
+
+    public void setEmail(String email) {
+        if (email != null && !email.trim().isEmpty()
+                && email.contains("@") && email.contains(".")) {
+            this.email = email;
+        }
     }
 }

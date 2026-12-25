@@ -1,25 +1,36 @@
+
 package mediatheque.model;
 
-public class Etudiant extends Adherent{
+public class Etudiant extends Adherent {
     private String matricule;
     private String specialite;
-    /*constructor*/
-    public Etudiant(int id,String nom,String prenom,String email,String matricule,String specialite){
-        super(id, nom,prenom,email);
-        this.matricule=matricule;
-        this.specialite=specialite;
+
+    /* Constructor */
+    public Etudiant(int id, String nom, String prenom, String email,
+                    String matricule, String specialite) {
+        super(id, nom, prenom, email);
+        setMatricule(matricule);
+        setSpecialite(specialite);
     }
-    /*setters and getters*/
+
+    /* Setters and getters */
     public void setMatricule(String matricule) {
-        this.matricule = matricule;
+        if (matricule != null && !matricule.trim().isEmpty()) {
+            this.matricule = matricule;
+        }
     }
-    public String getMatricule(){
+
+    public String getMatricule() {
         return matricule;
     }
-    public void setSpecialite(String specialite){
-        this.specialite=specialite;
+
+    public void setSpecialite(String specialite) {
+        if (specialite != null && !specialite.trim().isEmpty()) {
+            this.specialite = specialite;
+        }
     }
-    public String getSpecialite(){
+
+    public String getSpecialite() {
         return specialite;
     }
 }
