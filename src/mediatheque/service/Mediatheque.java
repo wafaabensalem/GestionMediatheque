@@ -24,46 +24,46 @@ public class Mediatheque {
     }
     public void addDocument (Document d) {
         if (d == null) {
-            System.out.println("Document invalid");
+            System.out.println("Document invalide");
             // no documents added
             return;
         }
         for (int i = 0; i < counterDocs; i++) {
             if (documents[i].equals(d)) {
-                System.out.println("Document already exists");
+                System.out.println("Document existe déjà");
                 return;
 
             }
         }
         if (counterDocs < 100) {
             documents[counterDocs] = d;
-            historique[counterDocs]="Creation of document (code:"+d.getCode()+")\n";
+            historique[counterDocs]="Création du document (code:"+d.getCode()+")\n";
             counterDocs++;
             nbDocuments++;
-            System.out.println("Document added succesfully");
+            System.out.println("Document ajouté avec succès");
 
         } else {
-            System.out.println("Cannot add the document the library is full");
+            System.out.println("Impossible d'ajouter le document, la médiathèque est pleine");
         }
     }
     public void addAdherent (Adherent a){
             if (a == null) {
-                System.out.println("Adherent invalid");
+                System.out.println("Adhérent invalide");
                 return;
             }
             for (int i = 0; i < nbAdherents; i++) {
                 if (adherents[i].getId() == a.getId()) {
-                    System.out.println("Adherent already exists");
+                    System.out.println("Cet adhérent existe déjà");
                     return;
                 }
             }
             if (nbAdherents < 100) {
                 adherents[nbAdherents] = a;
                 nbAdherents++;
-                System.out.println("Adherent added succesfully");
+                System.out.println("Adhérent ajouté avec succès");
             }
             else {
-                System.out.println("The Adherent list is full");
+                System.out.println("La liste des adhérents est pleine");
             }
 
 
@@ -137,11 +137,11 @@ public Adherent searchAdherent (int id){
     public void borrowDocument (int code , int idAdherent) {
         Adherent a= searchAdherent(idAdherent);
         if (!documentExiste(code)){
-            System.out.println("Document not found");
+            System.out.println("Document introuvable");
         } else if (a== null) {
-            System.out.println("Adherent not found");
+            System.out.println("Adhérent introuvable");
         } else if (!verifierDisponibilite(code)) {
-            System.out.println("Document not available");
+            System.out.println("Document non disponible");
         }
         else {
             Document d =rechercherDocument(code);
@@ -151,24 +151,24 @@ public Adherent searchAdherent (int id){
                 e.emprunter();
                 for (int i = 0; i < counterDocs; i++) {
                     if (documents[i].getCode()==code){
-                        historique[i]+="Was borrowed by "+a.getPrenom()+" "+a.getNom()
-                                +"(id"+a.getId()+") for "+DUREE_MAX_EMPRUNT+ "day(s)\n";
+                        historique[i]+="Emprunté par "+a.getPrenom()+" "+a.getNom()
+                                +" (id "+a.getId()+") pour "+DUREE_MAX_EMPRUNT+ " jour(s)\n";
                     }
                 }
-                System.out.println("Max duration :"+ DUREE_MAX_EMPRUNT+" days");
+                System.out.println("Durée max :"+ DUREE_MAX_EMPRUNT+" jours");
             }
         }
     }
     public void returnDocument (int code){
         Document e =rechercherDocument(code);
         if(e == null){
-            System.out.println("Document not found");
+            System.out.println("Document introuvable");
         }
         else {
               if (!e.estDisponible()) {
                   for (int i = 0; i < counterDocs; i++) {
                       if (documents[i].getCode() == code) {
-                          historique[i] += "Return to mediatheque \n";
+                          historique[i] += "Retourné à la médiathèque\n";
                       }
                   }
 
@@ -183,14 +183,14 @@ public Adherent searchAdherent (int id){
         public void afficherHistorique (int code){
             for (int i = 0; i < counterDocs; i++) {
                 if (documents[i].getCode()==code){
-                    System.out.println("Historic of documents -"+code+"- "
+                    System.out.println("Historique du document -"+code+"- "
                             +documents[i].getTitre()+":");
                     System.out.println(historique[i]);
                     return;
 
                 }
             }
-            System.out.println("Document not found");
+            System.out.println("Document introuvable");
         }
     }
     public void afficherHistorique (int code){
@@ -208,9 +208,9 @@ public Adherent searchAdherent (int id){
     // static class so we don't need a Mediatheque object to create it (a non static inner class would need one)
     public static class Statistiques {
       public void afficher (Mediatheque m){
-          System.out.println("Mediatheque: "+getNomMediatheque());
-          System.out.println("Number of documents "+ m.counterDocs);
-          System.out.println("Number of adherents "+ m.nbAdherents);
+          System.out.println("Médiathèque: "+getNomMediatheque());
+          System.out.println("Nombre de documents: "+ m.counterDocs);
+          System.out.println("Nombre d'adhérents: "+ m.nbAdherents);
           int livres = 0;
           int revues = 0;
           int etudiants = 0;
@@ -231,18 +231,18 @@ public Adherent searchAdherent (int id){
                   enseignants++;
               }
           }
-          System.out.println("Books :"+ livres);
-          System.out.println("Journals "+ revues);
-          System.out.println("Students "+etudiants);
-          System.out.println("Teachers "+enseignants);
+          System.out.println("Livres: "+ livres);
+          System.out.println("Revues: "+ revues);
+          System.out.println("Etudiants: "+etudiants);
+          System.out.println("Enseignants: "+enseignants);
           int dispo = 0;
           for (int i = 0; i < m.counterDocs; i++) {
               if(m.documents[i].estDisponible()) {
                   dispo ++;
               }
           }
-          System.out.println("Available documents : "+dispo);
-          System.out.println("Borrowed documents "+(m.counterDocs -dispo));
+          System.out.println("Documents disponibles: "+dispo);
+          System.out.println("Documents empruntés: "+(m.counterDocs -dispo));
       }
     }
 }
